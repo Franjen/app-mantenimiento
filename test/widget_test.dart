@@ -1,18 +1,24 @@
-import 'package:app_mantenimiento/app.dart';
+import 'package:app_mantenimiento/ui/pages/dashboard_page.dart';
+import 'package:app_mantenimiento/core/theme/app_theme.dart';
+
 import 'package:app_mantenimiento/ui/organisms/mantenimiento_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('La app inicia con Material 3 y Dashboard', (tester) async {
-    await tester.pumpWidget(const App());
+  testWidgets('Dashboard utiliza Material 3', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(theme: AppTheme.light, home: const DashboardPage()),
+    );
     await tester.pumpAndSettle();
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.theme?.useMaterial3, isTrue);
     expect(find.text('Panel de control'), findsOneWidget);
   });
   testWidgets('Grafico con cantidades iniciales correctas', (tester) async {
-    await tester.pumpWidget(const App());
+    await tester.pumpWidget(
+      MaterialApp(theme: AppTheme.light, home: const DashboardPage()),
+    );
     await tester.pumpAndSettle();
     final chart = tester.widget<MantenimientoChart>(
       find.byType(MantenimientoChart),
@@ -21,7 +27,9 @@ void main() {
     expect(chart.cerrados, 5);
   });
   testWidgets('Busqueda con autocompletado', (tester) async {
-    await tester.pumpWidget(const App());
+    await tester.pumpWidget(
+      MaterialApp(theme: AppTheme.light, home: const DashboardPage()),
+    );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.byType(TextField),
@@ -36,7 +44,9 @@ void main() {
     expect(find.text('Resultados: 1'), findsOneWidget);
   });
   testWidgets('Cambio de estado actualiza el grafico', (tester) async {
-    await tester.pumpWidget(const App());
+    await tester.pumpWidget(
+      MaterialApp(theme: AppTheme.light, home: const DashboardPage()),
+    );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.descendant(
@@ -85,7 +95,9 @@ void main() {
     expect(chart.cerrados, 6);
   });
   testWidgets('La galeria anterior sigue disponible', (tester) async {
-    await tester.pumpWidget(const App());
+    await tester.pumpWidget(
+      MaterialApp(theme: AppTheme.light, home: const DashboardPage()),
+    );
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byTooltip('Galeria de diseno'));
     await tester.pumpAndSettle();

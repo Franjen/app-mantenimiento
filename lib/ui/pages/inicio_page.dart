@@ -17,7 +17,11 @@ class InicioPage extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: Spacing.lg,
           children: [
-            Icon(Icons.build_circle, size: 72, color: theme.colorScheme.primary),
+            Icon(
+              Icons.build_circle,
+              size: 72,
+              color: theme.colorScheme.primary,
+            ),
             Text('Material 3', style: theme.textTheme.headlineMedium),
             FilledButton(onPressed: () {}, child: const Text('Filled')),
             FilledButton.tonal(onPressed: () {}, child: const Text('Tonal')),
