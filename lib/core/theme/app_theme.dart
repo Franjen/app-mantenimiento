@@ -7,6 +7,7 @@ import 'spacing.dart';
 /// El tema oscuro se genera solo con `brightness: Brightness.dark`.
 abstract final class AppTheme {
   static const seed = Color(0xFF0B5FA5);
+  static final selectedSeed = ValueNotifier<Color>(seed);
 
   static ThemeData get light => _build(Brightness.light);
   static ThemeData get dark => _build(Brightness.dark);
@@ -14,7 +15,7 @@ abstract final class AppTheme {
   static ThemeData _build(Brightness brightness) {
     return ThemeData(
       colorScheme: ColorScheme.fromSeed(
-        seedColor: seed,
+        seedColor: selectedSeed.value,
         brightness: brightness,
       ),
       // Campo de texto outlined con radio xs, como en Figma.

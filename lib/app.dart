@@ -1,20 +1,29 @@
+import 'package:app_mantenimiento/core/router/app_router.dart';
+import 'package:app_mantenimiento/core/theme/app_theme.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'core/theme/app_theme.dart';
-import 'ui/pages/dashboard_page.dart';
-
-class App extends StatelessWidget {
+class App extends StatefulWidget {
   const App({super.key});
 
   @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  late final GoRouter _router = createRouter();
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Mantenimiento',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
-      home: const DashboardPage(),
+    return ValueListenableBuilder<Color>(
+      valueListenable: AppTheme.selectedSeed,
+      builder: (context, color, child) => MaterialApp.router(
+        title: 'Mantenimiento',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        routerConfig: _router,
+      ),
     );
   }
 }
