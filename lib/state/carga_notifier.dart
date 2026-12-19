@@ -19,12 +19,18 @@ abstract class CargaNotifier<T> extends ChangeNotifier {
   /// Cada provider dice de dónde salen sus datos.
   Future<List<T>> obtener();
 
-  Future<void> cargar() async {
-    _estadoCarga = EstadoCarga.cargando;
-    _error = null;
-    notifyListeners();
+  /// Pide los datos. Con [silencioso] la lista actual sigue a la vista (no
+  /// vuelven los skeletons): se usa para refrescar después de crear, editar
+  /// o eliminar.
+  Future<void> cargar({bool silencioso = false}) async {
+    if (!silencioso) {
+      _estadoCarga = EstadoCarga.cargando;
+      _error = null;
+      notifyListeners();
+    }
     try {
       _items = await obtener();
+      _error = null;
       _estadoCarga = EstadoCarga.datos;
     } on AppException catch (e) {
       _error = e.message;

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../ui/pages/categoria_form_page.dart';
 import '../../ui/pages/categorias_page.dart';
 import '../../ui/pages/equipo_detalle_page.dart';
 import '../../ui/pages/equipo_form_page.dart';
@@ -63,6 +64,21 @@ GoRouter createRouter() {
               GoRoute(
                 path: '/categorias',
                 builder: (_, _) => const CategoriasPage(),
+                routes: [
+                  // 'nueva' va antes que ':id', igual que en equipos.
+                  GoRoute(
+                    path: 'nueva',
+                    parentNavigatorKey: rootKey,
+                    builder: (_, _) => const CategoriaFormPage(),
+                  ),
+                  GoRoute(
+                    path: ':id/editar',
+                    parentNavigatorKey: rootKey,
+                    builder: (_, s) => CategoriaFormPage(
+                      id: int.tryParse(s.pathParameters['id']!),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

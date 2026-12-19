@@ -1,4 +1,4 @@
-# Aplicación de mantenimiento · Clase 04
+# Aplicación de mantenimiento · Clases 04 y 05
 
 Integración del material de clase en el prototipo Flutter existente. Se conservan la galería de temas, las rutas de navegación y el panel de gráficos.
 
@@ -25,6 +25,7 @@ flowchart TD
   D --> G[MantenimientosRepository]
   E --> H[Implementaciones de prueba]
   F --> H
+  F --> J[ApiCategoriasRepository con Dio]
   G --> H
   H --> I[Red simulada y DemoSettings]
 ```
@@ -47,3 +48,25 @@ Las pantallas consumen los proveedores. CargaNotifier centraliza los estados de 
 5. **Filtros.** EquiposProvider combina búsqueda y estado con una única regla que puede probarse sin la interfaz.
 6. **Carga diferida.** El proveedor se crea cuando se solicita por primera vez. Allí comienza la carga del catálogo.
 7. **Ciclo de vida.** Notificar después de dispose causa un error en depuración. CargaNotifier evita avisar al finalizar una petición si ya fue descartado.
+
+## Clase 05 · CRUD de categorías
+
+Sin API_BASE_URL se utiliza una lista en memoria. Crear una categoría, editarla y confirmar su eliminación. Al intentar eliminar una categoría con equipos vinculados, el repositorio simula el conflicto 409. Los datos de equipos y mantenimientos siguen siendo locales.
+
+Para usar un servidor compatible, reemplazar los valores de ejemplo solo en la terminal.
+
+```sh
+flutter run -d windows --dart-define=API_BASE_URL=https://tu-servicio.example --dart-define=API_TOKEN=TOKEN_TEMPORAL
+```
+
+En web, agregar las mismas opciones al comando web-server y permitir el origen de la aplicación en el servidor. Si la API no requiere autenticación, omitir API_TOKEN. Las definiciones de compilación quedan en el cliente. No distribuir una compilación con credenciales de administrador.
+
+## Preguntas de la clase 5
+
+1. La configuración externa permite alternar servidores y evita guardar credenciales en Git.
+2. El interceptor agrega Authorization cuando hay un token. Centraliza su envío en un cliente Dio.
+3. El repositorio encapsula las rutas, el JSON y la traducción de errores para que los widgets no dependan del transporte.
+4. Un conflicto 409 conserva la categoría y presenta el mensaje al usuario.
+5. cargar(silencioso: true) actualiza la lista después de guardar sin sustituirla por indicadores de carga.
+
+Las pruebas de test/data usan un servidor HTTP local. Las de test/ui cubren el formulario, la confirmación, el CRUD y el conflicto. No requieren la API de producción.
