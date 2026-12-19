@@ -1,15 +1,16 @@
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/spacing.dart';
+import '../../state/equipos_provider.dart';
 import '../../data/mock/mock_data.dart';
 import '../../data/models/equipo.dart';
 import '../atoms/app_button.dart';
 import '../atoms/app_text_field.dart';
 import '../molecules/app_snack_bar.dart';
 
-/// Crear (id == null) o editar un equipo. En el prototipo solo valida
-/// y muestra el mensaje; guardar de verdad llega con la API (clase 5).
+/// Crea o edita el equipo en el catálogo compartido.
 class EquipoFormPage extends StatefulWidget {
   const EquipoFormPage({super.key, this.id});
 
@@ -27,7 +28,7 @@ class _EquipoFormPageState extends State<EquipoFormPage> {
   late final _ubicacion = TextEditingController(text: _equipo?.ubicacion);
   late int? _categoriaId = _equipo?.categoria.id;
 
-  Equipo? get _equipo => equipoPorId(widget.id);
+  late final Equipo? _equipo = context.read<EquiposProvider>().porId(widget.id);
 
   @override
   void dispose() {
@@ -43,7 +44,19 @@ class _EquipoFormPageState extends State<EquipoFormPage> {
 
   void _guardar() {
     if (!_formKey.currentState!.validate()) return;
-    showAppSnackBar(context, 'Equipo guardado (demo)');
+    final error = context.read<EquiposProvider>().guardar(
+      id: widget.id,
+      codigo: _codigo.text,
+      nombre: _nombre.text,
+      marca: _marca.text,
+      ubicacion: _ubicacion.text,
+      categoria: categoriasMock.firstWhere((c) => c.id == _categoriaId),
+    );
+    if (error != null) {
+      showAppSnackBar(context, error);
+      return;
+    }
+    showAppSnackBar(context, 'Equipo guardado');
     context.pop();
   }
 
