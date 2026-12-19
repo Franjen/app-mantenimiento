@@ -2,14 +2,21 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/spacing.dart';
 import '../../core/utils/formatters.dart';
+import '../../data/models/equipo.dart';
 import '../../data/models/mantenimiento.dart';
 import '../atoms/status_badge.dart';
 
 /// Organismo "Tarjeta de mantenimiento" de Figma.
 class MantenimientoCard extends StatelessWidget {
-  const MantenimientoCard({super.key, required this.mantenimiento, this.onTap});
+  const MantenimientoCard({
+    super.key,
+    required this.mantenimiento,
+    this.onTap,
+    this.equipoActual,
+  });
 
   final Mantenimiento mantenimiento;
+  final Equipo? equipoActual;
   final VoidCallback? onTap;
 
   @override
@@ -17,6 +24,7 @@ class MantenimientoCard extends StatelessWidget {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final m = mantenimiento;
+    final equipo = equipoActual ?? m.equipo;
     return Card.filled(
       margin: EdgeInsets.zero,
       color: cs.surfaceContainerLow,
@@ -37,7 +45,7 @@ class MantenimientoCard extends StatelessWidget {
                 ],
               ),
               Text(
-                '${m.equipo.nombre} · ${m.equipo.codigo}',
+                '${equipo.nombre} · ${equipo.codigo}',
                 style: theme.textTheme.titleMedium,
               ),
               Text(

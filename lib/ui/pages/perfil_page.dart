@@ -1,7 +1,9 @@
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/spacing.dart';
+import '../../state/tema_provider.dart';
 import '../atoms/app_button.dart';
 import '../atoms/status_badge.dart';
 import '../organisms/confirm_dialog.dart';
@@ -55,6 +57,14 @@ class PerfilPage extends StatelessWidget {
             ],
           ),
           const SizedBox(height: Spacing.xl),
+          SwitchListTile(
+            title: const Text('Modo oscuro'),
+            secondary: const Icon(Icons.dark_mode_outlined),
+            value: theme.brightness == Brightness.dark,
+            onChanged: (activo) => context.read<TemaProvider>().cambiar(
+              activo ? ThemeMode.dark : ThemeMode.light,
+            ),
+          ),
           Card.filled(
             margin: EdgeInsets.zero,
             color: cs.surfaceContainerLow,

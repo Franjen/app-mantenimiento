@@ -1,8 +1,10 @@
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/spacing.dart';
-import '../../data/mock/mock_data.dart';
+import '../../state/equipos_provider.dart';
+
 import '../../data/models/enums.dart';
 import '../molecules/filter_chips_row.dart';
 import '../molecules/search_field.dart';
@@ -24,7 +26,7 @@ class _EquiposPageState extends State<EquiposPage> {
   @override
   Widget build(BuildContext context) {
     final q = _query.trim().toLowerCase();
-    final equipos = equiposMock.where((e) {
+    final equipos = context.watch<EquiposProvider>().equipos.where((e) {
       final coincideEstado = _estado == null || e.estado == _estado;
       final coincideTexto =
           q.isEmpty ||

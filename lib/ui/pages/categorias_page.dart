@@ -1,6 +1,8 @@
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/spacing.dart';
+import '../../state/equipos_provider.dart';
 import '../../data/mock/mock_data.dart';
 import '../templates/lista_template.dart';
 
@@ -9,6 +11,7 @@ class CategoriasPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final resumen = context.watch<ResumenCategorias>();
     final cs = Theme.of(context).colorScheme;
     return ListaTemplate(
       title: 'Categorías',
@@ -18,9 +21,7 @@ class CategoriasPage extends StatelessWidget {
         separatorBuilder: (_, _) => const SizedBox(height: Spacing.sm),
         itemBuilder: (context, i) {
           final c = categoriasMock[i];
-          final cantidad = equiposMock
-              .where((e) => e.categoria.id == c.id)
-              .length;
+          final cantidad = resumen.cantidad(c.id);
           return Card.filled(
             margin: EdgeInsets.zero,
             color: cs.surfaceContainerLow,

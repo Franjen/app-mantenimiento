@@ -1,7 +1,9 @@
+import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/spacing.dart';
+import '../../state/equipos_provider.dart';
 import '../../data/mock/mock_data.dart';
 import '../atoms/app_button.dart';
 import '../atoms/status_badge.dart';
@@ -16,7 +18,7 @@ class EquipoDetallePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final equipo = equipoPorId(id);
+    final equipo = context.watch<EquiposProvider>().porId(id);
     if (equipo == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('Detalle del equipo')),
@@ -98,7 +100,7 @@ class EquipoDetallePage extends StatelessWidget {
               spacing: Spacing.sm,
               children: [
                 for (final m in mantenimientos)
-                  MantenimientoCard(mantenimiento: m),
+                  MantenimientoCard(mantenimiento: m, equipoActual: equipo),
               ],
             ),
           const SizedBox(height: Spacing.xl),
