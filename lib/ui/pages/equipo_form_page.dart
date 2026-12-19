@@ -1,15 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/theme/spacing.dart';
-import '../../data/mock/mock_data.dart';
-import '../../data/models/equipo.dart';
+import '../../state/categorias_provider.dart';
+import '../../state/equipos_provider.dart';
 import '../atoms/app_button.dart';
 import '../atoms/app_text_field.dart';
 import '../molecules/app_snack_bar.dart';
 
-/// Crear (id == null) o editar un equipo. En el prototipo solo valida
-/// y muestra el mensaje; guardar de verdad llega con la API (clase 5).
+/// Crear (id == null) o editar un equipo. Por ahora solo valida y muestra
+/// el mensaje; guardar de verdad llega con la API (clase 5).
 class EquipoFormPage extends StatefulWidget {
   const EquipoFormPage({super.key, this.id});
 
@@ -21,13 +22,23 @@ class EquipoFormPage extends StatefulWidget {
 
 class _EquipoFormPageState extends State<EquipoFormPage> {
   final _formKey = GlobalKey<FormState>();
-  late final _codigo = TextEditingController(text: _equipo?.codigo);
-  late final _nombre = TextEditingController(text: _equipo?.nombre);
-  late final _marca = TextEditingController(text: _equipo?.marca);
-  late final _ubicacion = TextEditingController(text: _equipo?.ubicacion);
-  late int? _categoriaId = _equipo?.categoria.id;
+  late final TextEditingController _codigo;
+  late final TextEditingController _nombre;
+  late final TextEditingController _marca;
+  late final TextEditingController _ubicacion;
+  int? _categoriaId;
 
-  Equipo? get _equipo => equipoPorId(widget.id);
+  @override
+  void initState() {
+    super.initState();
+    // `read` (no `watch`) porque solo necesitamos el valor inicial.
+    final equipo = context.read<EquiposProvider>().porId(widget.id);
+    _codigo = TextEditingController(text: equipo?.codigo);
+    _nombre = TextEditingController(text: equipo?.nombre);
+    _marca = TextEditingController(text: equipo?.marca);
+    _ubicacion = TextEditingController(text: equipo?.ubicacion);
+    _categoriaId = equipo?.categoria.id;
+  }
 
   @override
   void dispose() {
@@ -49,12 +60,12 @@ class _EquipoFormPageState extends State<EquipoFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    final categorias = context.watch<CategoriasProvider>().items;
     final editando = widget.id != null;
     return Scaffold(
       appBar: AppBar(title: Text(editando ? 'Editar equipo' : 'Nuevo equipo')),
       body: Form(
         key: _formKey,
-        autovalidateMode: AutovalidateMode.onUserInteraction,
         child: ListView(
           padding: const EdgeInsets.all(Spacing.lg),
           children: [
@@ -76,14 +87,16 @@ class _EquipoFormPageState extends State<EquipoFormPage> {
                 AppTextField(label: 'Marca', controller: _marca),
                 AppTextField(label: 'Ubicación', controller: _ubicacion),
                 DropdownButtonFormField<int>(
-                  initialValue: _categoriaId,
+                  // El valor debe existir en la lista, o Flutter lanza error.
+                  initialValue: categorias.any((c) => c.id == _categoriaId)
+                      ? _categoriaId
+                      : null,
                   decoration: const InputDecoration(labelText: 'Categoría'),
                   items: [
-                    for (final c in categoriasMock)
+                    for (final c in categorias)
                       DropdownMenuItem(value: c.id, child: Text(c.nombre)),
                   ],
-                  validator: (v) =>
-                      v == null ? 'Selecciona una categoría' : null,
+                  validator: (v) => v == null ? 'Selecciona una categoría' : null,
                   onChanged: (v) => setState(() => _categoriaId = v),
                 ),
                 const SizedBox(height: Spacing.sm),
