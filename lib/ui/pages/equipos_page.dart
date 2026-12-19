@@ -44,6 +44,9 @@ class EquiposPage extends StatelessWidget {
         ],
       ),
       fab: FloatingActionButton.extended(
+        // Cada botón flotante necesita su propio heroTag: las pestañas viven
+        // a la vez y dos botones con la etiqueta por defecto chocan.
+        heroTag: 'fab-equipos',
         onPressed: () => context.push('/equipos/nuevo'),
         icon: const Icon(Icons.add),
         label: const Text('Agregar'),
@@ -59,7 +62,10 @@ class EquiposPage extends StatelessWidget {
               )
             : ListView.separated(
                 padding: const EdgeInsets.fromLTRB(
-                  Spacing.lg, 0, Spacing.lg, 88,
+                  Spacing.lg,
+                  0,
+                  Spacing.lg,
+                  88,
                 ),
                 itemCount: lista.length,
                 separatorBuilder: (_, _) => const SizedBox(height: Spacing.sm),
